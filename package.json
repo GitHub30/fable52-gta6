@@ -9,11 +9,8 @@
     "typecheck": "tsc --noEmit",
     "preview": "vite preview"
   },
-  "dependencies": {
-    "three": "^0.187.0"
-  },
+  "dependencies": {},
   "devDependencies": {
-    "@types/three": "^0.187.0",
     "typescript": "^7.0.2",
     "vite": "^8.3.7"
   }

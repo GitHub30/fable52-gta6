@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../../engine';
 import { CarBuilder, Paint, Path, FIN, Sect, V3, rect, circle, poly, GOTHIC, SANS } from './CarKit';
 
 /** Parts shared by the road cars: wheels, seats, mirrors, and the drawing helpers for their painted skins. */

@@ -1,5 +1,5 @@
-import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
+import * as THREE from '../engine';
+import { mergeGeometries } from '../engine';
 import { strip } from './Footbridge';
 import type { WorldData } from './WorldData';
 import type { City } from './City';

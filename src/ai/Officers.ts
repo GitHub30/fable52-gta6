@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../engine';
 import type { Game } from '../Game';
 import { Character } from '../entities/Character';
 import { angleDiff, rand } from '../config';

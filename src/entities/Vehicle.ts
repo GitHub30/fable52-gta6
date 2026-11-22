@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../engine';
 import { mergeBoxes, vertexColorMaterial, wreckMaterial } from '../core/geo';
 import { City } from '../world/City';
 import { BOUND, clamp, damp, angleDiff } from '../config';

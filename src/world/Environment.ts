@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../engine';
 import { clamp, damp, lerp } from '../config';
 
 export type Weather = 'clear' | 'cloudy' | 'rain' | 'fog';

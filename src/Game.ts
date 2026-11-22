@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from './engine';
 import { Input } from './core/Input';
 import { CameraRig } from './core/CameraRig';
 import { GameAudio } from './core/Audio';

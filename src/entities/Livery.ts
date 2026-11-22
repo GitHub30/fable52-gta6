@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../engine';
 
 /** Printed lettering for emergency vehicles: one canvas atlas and one quad mesh per vehicle kind. */
 

@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../engine';
 import { mulberry32 } from '../config';
 import type { WorldData, StoreKind } from './WorldData';
 import type { City } from './City';

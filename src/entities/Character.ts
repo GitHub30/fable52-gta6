@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../engine';
 import { person, personMaterial, policeOverlay, type PersonAsset, type PersonName } from './People';
 
 export interface Outfit {

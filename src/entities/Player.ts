@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../engine';
 import { Character } from './Character';
 import { Input } from '../core/Input';
 import { City } from '../world/City';

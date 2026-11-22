@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../engine';
 import { Input } from './Input';
 import { CollisionWorld } from '../world/Collision';
 import { clamp, damp, angleDiff } from '../config';

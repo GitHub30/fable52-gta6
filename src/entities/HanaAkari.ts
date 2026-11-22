@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../engine';
 import { Surf, xf, at, range } from './A321';
 
 /**

@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../engine';
 import type { Game } from '../Game';
 import { Vehicle, VehicleKind } from '../entities/Vehicle';
 import type { Edge } from '../world/WorldData';

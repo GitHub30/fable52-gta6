@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../engine';
 
 /**
  * Vietjet Air Airbus A321: a smooth lofted airframe (not the box kit the cars use) with a painted livery.

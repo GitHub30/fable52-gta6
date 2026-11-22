@@ -1,5 +1,5 @@
-import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import * as THREE from '../../engine';
+import { RoundedBoxGeometry } from '../../engine';
 import { ModelDetail, modelDetail, onModelDetail } from '../../core/geo';
 
 /**
@@ -748,23 +748,11 @@ function drawSkin(s: Skin) {
 }
 
 function shellMaterial(map: THREE.Texture, crm: THREE.Texture) {
-  const m = new THREE.MeshPhysicalMaterial({
+  return new THREE.MeshPhysicalMaterial({
     vertexColors: true, map, roughnessMap: crm, metalnessMap: crm, clearcoatMap: crm,
     roughness: 1, metalness: 1, clearcoat: 1, clearcoatRoughness: 0.06, alphaTest: 0.3, alphaToCoverage: true,
+    carPaintShell: true,
   });
-  // texture alpha between the cut-off and 1 says how much of the car's own paint colour to take;
-  // vertex alpha below 0.5 marks the inner lining, which keeps its own flat colour
-  m.onBeforeCompile = (sh) => {
-    sh.fragmentShader = sh.fragmentShader
-      .replace('#include <color_fragment>', `
-        float paintMask = clamp( ( 1.0 - diffuseColor.a ) * 2.5, 0.0, 1.0 );
-        bool lining = vColor.a < 0.5;
-        diffuseColor.rgb = lining ? vColor.rgb : diffuseColor.rgb * mix( vec3( 1.0 ), vColor.rgb, paintMask );`)
-      .replace('#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\n if ( lining ) roughnessFactor = 0.92;')
-      .replace('#include <metalnessmap_fragment>', '#include <metalnessmap_fragment>\n if ( lining ) metalnessFactor = 0.0;')
-      .replace('#include <lights_physical_fragment>', '#include <lights_physical_fragment>\n #ifdef USE_CLEARCOAT\n if ( lining ) material.clearcoat = 0.0;\n #endif');
-  };
-  return m;
 }
 
 function skinOf(def: CarDef): Skin {

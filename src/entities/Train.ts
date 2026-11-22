@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../engine';
 import type { Line } from '../world/Railway';
 import { HanaAkariModel, CAR_PITCH, CAR_LEN, BOGIE } from './HanaAkari';
 

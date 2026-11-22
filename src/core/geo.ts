@@ -1,5 +1,5 @@
-import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import * as THREE from '../engine';
+import { RoundedBoxGeometry } from '../engine';
 
 export interface BoxPart {
   size: [number, number, number];

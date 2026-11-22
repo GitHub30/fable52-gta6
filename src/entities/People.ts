@@ -1,4 +1,4 @@
-import * as THREE from 'three';
+import * as THREE from '../engine';
 
 /**
  * Photo-scanned people baked by tools/build_people.py: a skinned mesh in three levels of detail, a colour
@@ -118,7 +118,6 @@ export function personMaterial(a: PersonAsset, top?: number, bottom?: number, ov
   const key = `${a.name}_${top ?? 'x'}_${bottom ?? 'x'}_${overlay ? overlay.id : 'x'}`;
   let m = materials.get(key);
   if (m) return m;
-  m = new THREE.MeshStandardMaterial({ map: a.map, roughness: 0.82, metalness: 0 });
   const tint = (c: number | undefined) => {
     const col = new THREE.Color(c ?? 0);
     return new THREE.Vector4(col.r, col.g, col.b, c === undefined ? 0 : 1);
@@ -127,33 +126,18 @@ export function personMaterial(a: PersonAsset, top?: number, bottom?: number, ov
     blank = new THREE.DataTexture(new Uint8Array(4), 1, 1);
     blank.needsUpdate = true;
   }
-  const uniforms = {
-    pMask: { value: a.mask },
-    pOver: { value: overlay ?? blank },
-    pTop: { value: tint(top) },
-    pBottom: { value: tint(bottom) },
-    pRef: { value: new THREE.Vector2(a.ref[0], a.ref[1]) },
-  };
-  m.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, uniforms);
-    shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform sampler2D pMask;\nuniform sampler2D pOver;\nuniform vec4 pTop;\nuniform vec4 pBottom;\nuniform vec2 pRef;')
-      .replace(
-        '#include <map_fragment>',
-        `#include <map_fragment>
-        {
-          // recolour the cloth but keep its folds and weave: brightness relative to the cloth's own average
-          vec4 pm = texture2D( pMask, vMapUv );
-          float pl = dot( diffuseColor.rgb, vec3( 0.3333 ) );
-          diffuseColor.rgb = mix( diffuseColor.rgb, pTop.rgb * min( pl / pRef.x, 2.2 ), pm.r * pTop.a );
-          diffuseColor.rgb = mix( diffuseColor.rgb, pBottom.rgb * min( pl / pRef.y, 2.2 ), pm.g * pBottom.a );
-          // a painted uniform on top, still catching a little of the shading underneath
-          vec4 po = texture2D( pOver, vMapUv );
-          diffuseColor.rgb = mix( diffuseColor.rgb, po.rgb * ( 0.86 + 0.3 * pl ), po.a );
-        }`,
-      );
-  };
-  m.customProgramCacheKey = () => 'person';
+  m = new THREE.MeshStandardMaterial({
+    map: a.map,
+    roughness: 0.82,
+    metalness: 0,
+    personOutfit: {
+      mask: a.mask,
+      overlay: overlay ?? blank,
+      top: tint(top),
+      bottom: tint(bottom),
+      ref: new THREE.Vector2(a.ref[0], a.ref[1]),
+    },
+  });
   materials.set(key, m);
   return m;
 }
